@@ -1,0 +1,24 @@
+# Publishes to npm when you publish a GitHub release. Set it up once on npmjs.com:
+# package settings, Trusted Publisher, GitHub Actions, workflow "release.yml".
+name: Release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write # Lets npm check where the package was built. No token is stored.
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Check that the tag matches the version
+        run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: npm publish

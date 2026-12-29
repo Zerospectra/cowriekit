@@ -1,0 +1,13 @@
+{
+  "name": "cowriekit-compat",
+  "private": true,
+  "type": "module",
+  "description": "Checks the mock server with the providers' own software. Kept apart so that these packages are never installed with cowriekit.",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "flutterwave-node-v3": "1.4.1",
+    "monnify-nodejs-lib": "3.0.0",
+    "@monnify/mcp-server": "1.0.1",
+    "yaml": "^2.8.0"
+  }
+}
